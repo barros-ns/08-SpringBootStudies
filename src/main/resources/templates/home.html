@@ -16,14 +16,19 @@
     <br><br>
     Role(s): <span sec:authentication="principal.authorities"></span>
 </p>
-<p>
-    <a th:href="@{/leaders}">Leardship Meeting</a>
-    (Only for manager peeps)
-</p>
+<div sec:authorize="hasRole('MANAGER')">
+    <p>
+        <a th:href="@{/leaders}">Leardship Meeting</a>
+        (Only for manager peeps)
+    </p>
+</div>
+
+<div sec:authorize="hasRole('ADMIN')">
 <p>
     <a th:href="@{/systems}">IT systems meeting</a>
     (Only for Admin peeps)
 </p>
+</div>
 
 <hr>
 
