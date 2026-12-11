@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+                xmlns:sec="http://www.w3.org/1999/xhtml">
 <head>
     <meta charset="UTF-8">
     <title>Exadel Barros - HomePage</title>
@@ -8,7 +9,15 @@
 <h1>Exadel home page</h1>
 <hr>
 <h2>Welcome to the Exadel co. home page</h2>
+<hr>
+<!--Display username and role-->
+<p>
+    User: <span sec:authentication="principal.username"></span>
+    <br><br>
+    Role(s): <span sec:authentication="principal.authorities"></span>
+</p>
 
+<hr>
 
 <!--Add a logout button-->
 <form action="#" th:action="@{/logout}" method="post">
