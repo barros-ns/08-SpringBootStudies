@@ -49,7 +49,10 @@ public class DemoSecurityConfig {
                                 .loginPage("/showMyLoginPage")
                                 .loginProcessingUrl("/authenticateTheUser")
                                 .permitAll()
-                        ).logout(logout-> logout.permitAll());
+                        ).logout(logout-> logout.permitAll())
+
+                .exceptionHandling(exception ->
+                        exception.accessDeniedPage("/access-denied"));
 
         return http.build();
     }
